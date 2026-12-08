@@ -7,6 +7,7 @@
 
 class UButton;
 class UCanvasPanel;
+class UFont;
 class UTextBlock;
 class UVerticalBox;
 
@@ -39,6 +40,9 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Style")
     FLinearColor PressedColor = FLinearColor(1.f, 1.f, 1.f, 0.34f);
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Style")
+    TObjectPtr<UFont> FontAsset;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Style", meta=(ClampMin="8"))
     int32 TitleFontSize = 42;
 
@@ -58,10 +62,46 @@ public:
     FVector2D MainButtonListSize = FVector2D(310, 330);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    float MainButtonSpacing = 10.f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
     FVector2D SelectionHeadingAnchor = FVector2D(0.5, 0.07);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
     FVector2D SelectionControlsAnchor = FVector2D(0.5, 0.78);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    float SelectionArrowOffset = 140.f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionArrowSize = FVector2D(70, 60);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionCounterSize = FVector2D(100, 50);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionBackAnchor = FVector2D(0.04, 0.93);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionStartAnchor = FVector2D(0.96, 0.93);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionBackSize = FVector2D(180, 60);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D SelectionStartSize = FVector2D(210, 60);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D OptionsButtonAnchor = FVector2D(0.055, 0.35);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    float OptionsRowGap = 0.11f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D OptionsButtonSize = FVector2D(250, 60);
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category="Menu|Layout")
+    FVector2D OptionsBackAnchor = FVector2D(0.055, 0.87);
 
 private:
     UPROPERTY()

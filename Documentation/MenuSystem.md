@@ -20,7 +20,7 @@ Status: implemented in the isolated `codex/main-menu-implementation` worktree on
 
 | Change | Edit in Unreal |
 | --- | --- |
-| Title, white text, button font sizes, hover/pressed colours, screen fade, major UI anchors | `/Game/Blueprints/Menu/WBP_CatMenu` Class Defaults (native `UCatMenuWidget` properties). More detailed per-button spacing is currently defined in `Source/CatVentures/Private/CatMenuWidget.cpp`. |
+| Title, font asset and sizes, text/hover/pressed colours, screen fade, button spacing, anchors and sizes | `/Game/Blueprints/Menu/WBP_CatMenu` Class Defaults (native `UCatMenuWidget` properties). |
 | Camera position, rotation and FOV | `MainMenuCamera` and `CatSelectionCamera` actors in `/Game/Maps/MainMenuMap`. |
 | Cat position, actor rotation and visual scale | `MainMenuCat` and `SelectionCat` actors in `/Game/Maps/MainMenuMap`; `PreviewScale` and `PreviewRotation` in actor Details. |
 | Available coats and idle/montages/timing | `/Game/Blueprints/Menu/BP_MenuCatPreview` Class Defaults or individual actor overrides. Add materials to `CatMaterials`; selection logic uses its length. Main menu and selection actors have separate montage overrides. |

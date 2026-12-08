@@ -8,6 +8,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Engine/Engine.h"
+#include "Engine/Font.h"
 #include "Input/Reply.h"
 #include "InputCoreTypes.h"
 
@@ -53,6 +54,7 @@ UTextBlock* UCatMenuWidget::MakeText(const FText& Label, int32 Size)
     Text->SetText(Label);
     Text->SetColorAndOpacity(FSlateColor(TextColor));
     FSlateFontInfo Font = Text->GetFont();
+    if (FontAsset) Font.FontObject = FontAsset.Get();
     Font.Size = Size;
     Text->SetFont(Font);
     Text->SetShadowOffset(FVector2D(1.5, 1.5));
@@ -94,7 +96,7 @@ void UCatMenuWidget::BuildMain()
     auto Add = [this, List](const FText& Text, FName Name) {
         UButton* Button = MakeButton(Text, Name);
         UVerticalBoxSlot* Slot = List->AddChildToVerticalBox(Button);
-        Slot->SetPadding(FMargin(0,0,0,10));
+        Slot->SetPadding(FMargin(0,0,0,MainButtonSpacing));
         Slot->SetHorizontalAlignment(HAlign_Left);
         return Button;
     };
@@ -112,16 +114,16 @@ void UCatMenuWidget::BuildSelection()
     UButton* Next = MakeButton(FText::FromString(TEXT(">")), TEXT("NextButton"));
     Previous->OnClicked.AddDynamic(this, &UCatMenuWidget::PreviousClicked);
     Next->OnClicked.AddDynamic(this, &UCatMenuWidget::NextClicked);
-    Place(SelectionPanel, Previous, SelectionControlsAnchor, FVector2D(-140,0), FVector2D(70,60), FVector2D(0.5,0));
+    Place(SelectionPanel, Previous, SelectionControlsAnchor, FVector2D(-SelectionArrowOffset,0), SelectionArrowSize, FVector2D(0.5,0));
     CounterText = MakeText(FText::FromString(TEXT("1 / 12")), ButtonFontSize);
-    Place(SelectionPanel, CounterText, SelectionControlsAnchor, FVector2D::ZeroVector, FVector2D(100,50), FVector2D(0.5,0));
-    Place(SelectionPanel, Next, SelectionControlsAnchor, FVector2D(140,0), FVector2D(70,60), FVector2D(0.5,0));
+    Place(SelectionPanel, CounterText, SelectionControlsAnchor, FVector2D::ZeroVector, SelectionCounterSize, FVector2D(0.5,0));
+    Place(SelectionPanel, Next, SelectionControlsAnchor, FVector2D(SelectionArrowOffset,0), SelectionArrowSize, FVector2D(0.5,0));
     UButton* Back = MakeButton(FText::FromString(TEXT("Back")), TEXT("SelectionBackButton"));
     Back->OnClicked.AddDynamic(this, &UCatMenuWidget::BackClicked);
-    Place(SelectionPanel, Back, FVector2D(0.04,0.93), FVector2D::ZeroVector, FVector2D(180,60), FVector2D(0,1));
+    Place(SelectionPanel, Back, SelectionBackAnchor, FVector2D::ZeroVector, SelectionBackSize, FVector2D(0,1));
     UButton* Start = MakeButton(FText::FromString(TEXT("Start Game")), TEXT("StartGameButton"));
     Start->OnClicked.AddDynamic(this, &UCatMenuWidget::StartClicked);
-    Place(SelectionPanel, Start, FVector2D(0.96,0.93), FVector2D::ZeroVector, FVector2D(210,60), FVector2D(1,1));
+    Place(SelectionPanel, Start, SelectionStartAnchor, FVector2D::ZeroVector, SelectionStartSize, FVector2D(1,1));
 }
 
 void UCatMenuWidget::BuildOptions()
@@ -129,17 +131,17 @@ void UCatMenuWidget::BuildOptions()
     Place(OptionsPanel, MakeText(FText::FromString(TEXT("OPTIONS")), TitleFontSize), FVector2D(0.055,0.075), FVector2D::ZeroVector, FVector2D(500,65));
     UButton* Fullscreen = MakeButton(FText::FromString(TEXT("Display Mode")), TEXT("FullscreenButton"));
     Fullscreen->OnClicked.AddDynamic(this, &UCatMenuWidget::FullscreenClicked);
-    Place(OptionsPanel, Fullscreen, FVector2D(0.055,0.35), FVector2D::ZeroVector, FVector2D(250,60));
+    Place(OptionsPanel, Fullscreen, OptionsButtonAnchor, FVector2D::ZeroVector, OptionsButtonSize);
     FullscreenValue = MakeText(FText::GetEmpty(), ButtonFontSize);
-    Place(OptionsPanel, FullscreenValue, FVector2D(0.28,0.35), FVector2D::ZeroVector, FVector2D(250,60));
+    Place(OptionsPanel, FullscreenValue, OptionsButtonAnchor + FVector2D(0.225,0), FVector2D::ZeroVector, OptionsButtonSize);
     UButton* VSync = MakeButton(FText::FromString(TEXT("VSync")), TEXT("VSyncButton"));
     VSync->OnClicked.AddDynamic(this, &UCatMenuWidget::VSyncClicked);
-    Place(OptionsPanel, VSync, FVector2D(0.055,0.46), FVector2D::ZeroVector, FVector2D(250,60));
+    Place(OptionsPanel, VSync, OptionsButtonAnchor + FVector2D(0,OptionsRowGap), FVector2D::ZeroVector, OptionsButtonSize);
     VSyncValue = MakeText(FText::GetEmpty(), ButtonFontSize);
-    Place(OptionsPanel, VSyncValue, FVector2D(0.28,0.46), FVector2D::ZeroVector, FVector2D(250,60));
+    Place(OptionsPanel, VSyncValue, OptionsButtonAnchor + FVector2D(0.225,OptionsRowGap), FVector2D::ZeroVector, OptionsButtonSize);
     UButton* Back = MakeButton(FText::FromString(TEXT("Back")), TEXT("OptionsBackButton"));
     Back->OnClicked.AddDynamic(this, &UCatMenuWidget::BackClicked);
-    Place(OptionsPanel, Back, FVector2D(0.055,0.87), FVector2D::ZeroVector, FVector2D(180,60));
+    Place(OptionsPanel, Back, OptionsBackAnchor, FVector2D::ZeroVector, SelectionBackSize);
     RefreshOptions();
 }
 
