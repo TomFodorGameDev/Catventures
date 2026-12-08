@@ -2,6 +2,10 @@
 
 Last inventory: 2026-12-08. Asset paths below use Unreal's `/Game/...` form. The 2026-12-08 pack inventory used asset filenames and sampled read-only Unreal asset registry tags; it did not test animation playback, mesh collision, scale, placement or gameplay behavior.
 
+## Integrated main menu assets
+
+The original project now contains `/Game/Maps/MainMenuMap`, `/Game/Blueprints/Menu/BP_IntegratedMainMenuGameMode`, `/Game/Blueprints/Menu/BP_CatMenuPlayerController`, `/Game/Blueprints/Menu/BP_MenuCatPreview`, `/Game/Blueprints/Menu/WBP_CatMenu`, and `/Game/Blueprints/Menu/Animations/AM_MenuCat_Idle_2`. The menu uses the existing `/Game/Blueprints/Core/BP_CatVentureGameInstance`, `/Game/Blueprints/Character/BP_ThirdPersonCharacter`, and `/Game/Assets/CartoonCats/Cat/Materials/M_CartoonCat_color_{1..12}`. The prior `/Game/Blueprints/GameModes/BP_MainMenuGameMode` remains in the project but is not assigned to the integrated map. Headless checks verified asset references and map actors; visual appearance and interactive flow were not tested. See [MenuSystem.md](MenuSystem.md).
+
 ## Character and gameplay UI
 
 | Asset | Observed role |

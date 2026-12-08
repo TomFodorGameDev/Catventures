@@ -10,3 +10,27 @@
 - Prefer simple, maintainable solutions. Verify implementations through available compilation, Blueprint validation and gameplay testing; record which checks actually ran.
 - Maintain `Documentation/Backlog.md` for proposed and unfinished work. A backlog entry is not approval. Do not implement unapproved features or make significant creative decisions independently.
 - Keep documentation concise, accurate and free of unnecessary duplication; link to the relevant memory or design file. Verify the scope of edits before and after work, and do not overwrite or revert unrelated user changes.
+
+## Non-Intrusive Development
+
+The developer must be able to continue using the computer normally while Codex performs development tasks.
+
+- Prioritize Unreal Engine MCP tools, terminal commands, scripts and direct project file operations.
+- Do not take control of the physical mouse or keyboard.
+- Do not move the mouse cursor or simulate desktop clicks.
+- Do not bring Unreal Engine or other applications into the foreground unnecessarily.
+- Do not switch active windows or interrupt the developer's current activity.
+- Do not open additional visible windows unless necessary.
+- Prefer non-interactive compilation, validation and testing methods wherever available.
+- Do not launch visible Play in Editor sessions if they would interrupt the developer.
+- Do not restart or close Unreal Engine without permission.
+- Do not interfere with other applications or unrelated files.
+
+If a task genuinely requires foreground interaction, desktop control or an action that would interrupt the developer:
+
+1. Explain why it is necessary.
+2. Explain whether a non-intrusive alternative exists.
+3. Request permission before proceeding.
+4. Continue with any remaining non-intrusive work where possible.
+
+These rules apply permanently across all future Codex sessions unless explicitly overridden by the developer.
