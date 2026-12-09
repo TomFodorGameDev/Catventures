@@ -1,12 +1,18 @@
 # Asset inventory
 
-Last inventory: 2026-12-08. Asset paths below use Unreal's `/Game/...` form. The 2026-12-08 pack inventory used asset filenames and sampled read-only Unreal asset registry tags; it did not test animation playback, mesh collision, scale, placement or gameplay behavior.
+Last targeted audit: 2026-12-09; pack inventory: 2026-12-08. Asset paths below use Unreal's `/Game/...` form. The 2026-12-08 pack inventory used asset filenames and sampled read-only Unreal asset registry tags; it did not test animation playback, mesh collision, scale, placement or gameplay behavior.
 
 ## Integrated main menu assets
 
 The original project now contains `/Game/Maps/MainMenuMap`, `/Game/Blueprints/Menu/BP_IntegratedMainMenuGameMode`, `/Game/Blueprints/Menu/BP_CatMenuPlayerController`, `/Game/Blueprints/Menu/BP_MenuCatPreview`, `/Game/Blueprints/Menu/WBP_CatMenu`, and `/Game/Blueprints/Menu/Animations/AM_MenuCat_Idle_2`. The menu uses the existing `/Game/Blueprints/Core/BP_CatVentureGameInstance`, `/Game/Blueprints/Character/BP_ThirdPersonCharacter`, and `/Game/Assets/CartoonCats/Cat/Materials/M_CartoonCat_color_{1..12}`. The prior `/Game/Blueprints/GameModes/BP_MainMenuGameMode` remains in the project but is not assigned to the integrated map. Headless checks verified asset references and map actors; visual appearance and interactive flow were not tested. See [MenuSystem.md](MenuSystem.md).
 
 ## Character and gameplay UI
+
+**2026-12-09 foundation:** `/Game/ThirdPerson/Input/Actions/IA_Sprint` is a new Boolean Enhanced Input action, mapped in `/Game/ThirdPerson/Input/IMC_Default` to Left Shift and gamepad left-stick click. `/Game/Development/Maps/L_CatPlayground` is a separate development map using the existing gameplay GameMode; see [CharacterFoundation.md](CharacterFoundation.md). Its three imported Urban Street reference meshes are `/Game/Urban_Street/meshes/building/SM_balcony_01`, `/Game/Urban_Street/meshes/props/SM_air_conditioner_01` and `/Game/Urban_Street/meshes/building/SM_stairs_01`.
+
+The active `/Game/CartoonCats/Cat/Meshes/Mesh_CartoonCat` reference-pose bounding box is approximately 19.2 × 77.2 × 44.0 cm at scale 1. `BP_CatCharacter` rotates it 270° yaw and offsets it -89 cm vertically inside a 35 cm radius, 90 cm half-height capsule. These are inspected asset/component dimensions, not a gameplay collision test.
+
+**Active animation use, inspected 2026-12-09:** `/Game/Characters/Mannequins/Animations/ABP_Cat` uses `/Game/CartoonCats/Cat/Animations/Anim_CartoonCat_Idle_2`, `/Game/CartoonCats/Cat/Animations/BS_CatLocomotion` (samples `Idle_2`, `Walk_F_IP`, `Trot_F_IP`, `RunFast_F_IP`), `Anim_CartoonCat_JumpStart_place_IP`, `Anim_CartoonCat_JumpAir_horiz`, and `Anim_CartoonCat_JumpLand_F_IP`. The active `BP_CatCharacter` has one lick montage, `/Game/CartoonCats/Cat/Animations/Montages/AM_Anim_CartoonCat_Lick_Montage`, containing `Anim_CartoonCat_Lick`. The used sequences checked have root motion disabled. The animation graph and references were inspected, not visually played. See [CharacterTechnicalAudit_20261209.md](CharacterTechnicalAudit_20261209.md).
 
 | Asset | Observed role |
 | --- | --- |

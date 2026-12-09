@@ -1,6 +1,20 @@
 # Cat Ventures project memory
 
-Last updated: 2026-12-08. Project: `CatVentures.uproject`, Unreal Engine 5.8.
+Last updated: 2026-12-09. Project: `CatVentures.uproject`, Unreal Engine 5.8.
+
+## Character foundation and development playground (2026-12-09)
+
+`/Game/ThirdPerson/Blueprints/BP_CatCharacter` now exposes normal speed 300 cm/s, sprint speed 500 cm/s, look sensitivity multiplier 1, and grooming enabled by default, alongside existing randomized 30–90 second grooming variables. Built-in CharacterMovement and camera component settings remain the controls for acceleration, braking, friction, turning, jump, gravity, air control, arm distance, FOV and lag. `/Game/ThirdPerson/Input/Actions/IA_Sprint` maps Left Shift and gamepad left-stick click through `/Game/ThirdPerson/Input/IMC_Default`; it replaces the raw Shift event and also governs grooming's sprint exclusion. Values and existing appearance handoff were preserved. `BP_CatCharacter` compiled with warnings as errors and was saved clean; no gameplay test was performed.
+
+The separate development map `/Game/Development/Maps/L_CatPlayground` uses `BP_ThirdPersonGameMode` and contains labelled movement, jump height/gap, beam, balcony/AC, stairs/ramp, low-clearance/camera, drop and future-interaction stations with a safe PlayerStart and connecting paths. A hidden commandlet reported 116 actors, expected labels, one PlayerStart, correct GameMode and a successful save; its process exit was 1 due to local Zen/DDC and pre-existing GameFeatureData errors. The open Editor remained on `ThirdPersonMap`, and startup/menu destination settings were unchanged. Collision review found a roughly 77.2 × 19.2 × 44.0 cm reference-pose mesh inside a 70 cm wide × 180 cm tall capsule; no collision value was changed. Exact layout, tuning, collision analysis and manual tests are in [CharacterFoundation.md](CharacterFoundation.md).
+
+## Character technical audit (2026-12-09)
+
+Read-only Unreal MCP inspection of `/Game/ThirdPerson/Blueprints/BP_CatCharacter`, `/Game/Characters/Mannequins/Animations/ABP_Cat`, `/Game/ThirdPerson/Input/IMC_Default`, `/Game/Blueprints/UI/WBP_MainWindow` and component defaults is recorded in [CharacterTechnicalAudit_20261209.md](CharacterTechnicalAudit_20261209.md). The active pawn sets 300 cm/s at BeginPlay and 500 cm/s while Left Shift is held; jump Z is 700 cm/s, gravity scale 1.75, air control 0.35, and the spring arm is 500 cm. Crouch, climb, fall damage, checkpoint respawn and automatic death recovery were not found in the inspected active graphs. No play test was run.
+
+**Current experimental grooming frequency:** The live `BP_CatCharacter` class defaults inspected on 2026-12-09 are `MinWaitForCatLick=30` and `MaxWaitForCatLick=90` seconds, used by a random float delay. Earlier documentation's 3090-second setting is historical/stale, not the current inspected default or a fixed requirement.
+
+**Developer-confirmed gameplay (2026-12-09):** The basic main menu, cat selection and selected appearance handoff/persistence work in the developer's testing. Exact death/restart and cross-launch persistence cases were not separately confirmed. The earlier open-Editor missing-module failure and pending visual handoff note below describe the earlier 2026-12-08 state, superseded for the basic flow by this confirmation.
 
 ## Permanent non-intrusive development rule
 
@@ -33,7 +47,7 @@ Cat Ventures must be designed around the existing imported cat animation library
 - **Reported in the source GDD:** Courtyard greybox, basic cat controller, nine-heart HUD and timed grooming. The greybox and end-to-end gameplay were not verified in the prior technical investigation.
 - **Implemented (observed assets and Blueprint graphs on 2026-12-07):** `/Game/ThirdPerson/Blueprints/BP_CatCharacter` is the default pawn of `/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode`. Its mesh uses `/Game/CartoonCats/Cat/Meshes/Mesh_CartoonCat` and animation class `/Game/Characters/Mannequins/Animations/ABP_Cat`. Its observed graph includes movement/input, health/death and cat licking logic. The animation system's runtime behavior was not play-tested in that investigation.
 - **Implemented (observed graph):** `/Game/Blueprints/UI/BP_CatVenture_HUD` creates `/Game/Blueprints/UI/WBP_MainWindow` on BeginPlay. That widget contains health display and restart/quit behavior; it is the gameplay HUD, not a cat selection menu. The nine-heart presentation is reported by the GDD; no new gameplay validation was performed for this documentation update.
-- **Experimental setting:** The current grooming interval is 3090 seconds. This is a tuning value, not a permanent design requirement. The GDD's 30–90 second suggestion is also subject to playtesting and adjustment.
+- **Historical experimental setting:** A prior investigation recorded 3090 seconds. The 2026-12-09 live class defaults are 30–90 seconds, randomized; this remains subject to playtesting and adjustment.
 - **Earlier setting, superseded by the menu integration:** `GameDefaultMap` previously targeted `/Game/CatVenture/Maps/BudapestCourtyard`, which was absent from the inspected tree. The new startup map is `/Game/Maps/MainMenuMap`; final world structure and save architecture remain open.
 
 ## Current priorities
